@@ -1,0 +1,592 @@
+
+html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSSO FUOCO – Tablecloth & Menu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700&family=Noto+Serif+SC:wght@300;400;500&display=swap');
+:root{{
+  --ivory:#ffffff;
+  --charcoal:#1A1A1A;
+  --gold:#B8922A;
+  --gold-pale:#E8D49A;
+  --red-deep:#8C1A0A;
+}}
+*{{margin:0;padding:0;box-sizing:border-box;}}
+body{{
+  background:#ffffff;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:40px 20px 60px;
+}}
+.page-meta{{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:#aaa;text-transform:uppercase;margin-bottom:28px;text-align:center;}}
+
+/* TABLECLOTH */
+.tablecloth{{
+  width:1200px;height:860px;
+  background:#ffffff;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 40px rgba(0,0,0,0.12),0 0 0 1px rgba(184,146,42,0.3);
+}}
+.b-outer{{position:absolute;inset:16px;border:1.8px solid var(--gold);z-index:2;pointer-events:none;}}
+.b-mid  {{position:absolute;inset:20px;border:0.5px solid rgba(184,146,42,0.35);z-index:2;pointer-events:none;}}
+.b-inner{{position:absolute;inset:24px;border:0.5px solid rgba(184,146,42,0.18);z-index:2;pointer-events:none;}}
+.csq{{position:absolute;width:11px;height:11px;background:var(--gold);z-index:3;}}
+.csq.tl{{top:13px;left:13px;}}.csq.tr{{top:13px;right:13px;}}
+.csq.bl{{bottom:13px;left:13px;}}.csq.br{{bottom:13px;right:13px;}}
+.orn{{position:absolute;z-index:3;pointer-events:none;}}
+.orn-top   {{top:32px;left:50%;transform:translateX(-50%);width:340px;}}
+.orn-bot   {{bottom:32px;left:50%;transform:translateX(-50%) rotate(180deg);width:340px;}}
+.orn-left  {{left:32px;top:50%;transform:translateY(-50%) rotate(-90deg);width:200px;}}
+.orn-right {{right:32px;top:50%;transform:translateY(-50%) rotate(90deg);width:200px;}}
+.cm{{position:absolute;z-index:4;opacity:0.13;pointer-events:none;}}
+.cm.tl{{top:38px;left:38px;}}.cm.tr{{top:38px;right:38px;transform:rotate(90deg);}}
+.cm.bl{{bottom:38px;left:38px;transform:rotate(-90deg);}}.cm.br{{bottom:38px;right:38px;transform:rotate(180deg);}}
+
+/* CENTER */
+.center-logo{{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:10;width:480px;}}
+.logo-emblem{{display:flex;justify-content:center;margin-bottom:12px;}}
+.emblem-img{{width:58px;height:58px;object-fit:cover;border-radius:50%;border:1.5px solid rgba(184,146,42,0.4);box-shadow:0 2px 12px rgba(0,0,0,0.15);}}
+.logo-name{{font-family:'Cinzel Decorative','Cinzel',serif;font-size:40px;font-weight:700;line-height:1;letter-spacing:7px;white-space:nowrap;}}
+.logo-name .red{{color:var(--red-deep);}}.logo-name .blk{{color:var(--charcoal);}}
+.logo-rule-wrap{{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 8px;}}
+.logo-rule{{flex:1;height:0.6px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}}
+.logo-diamond{{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}}
+.logo-sub{{font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:5px;color:var(--charcoal);text-transform:uppercase;font-weight:400;}}
+.logo-info{{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:4px;}}
+.logo-address,.logo-phones{{font-family:'Cormorant Garamond',serif;font-size:11.5px;color:var(--charcoal);opacity:0.65;letter-spacing:0.8px;text-align:center;line-height:1.6;}}
+
+/* QR ZONES */
+.qr-zone{{position:absolute;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;width:195px;}}
+.qr-zone.TL{{top:52px;left:52px;}}.qr-zone.TR{{top:52px;right:52px;}}
+.qr-zone.BL{{bottom:52px;left:52px;}}.qr-zone.BR{{bottom:52px;right:52px;}}
+.qr-frame{{position:relative;width:152px;height:152px;padding:8px;background:#ffffff;border:1px solid var(--gold);box-shadow:0 0 0 3px rgba(184,146,42,0.10),0 4px 16px rgba(0,0,0,0.08);}}
+.qr-frame::before{{content:'';position:absolute;top:-4px;left:-4px;width:16px;height:16px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);}}
+.qr-frame::after {{content:'';position:absolute;bottom:-4px;right:-4px;width:16px;height:16px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);}}
+.fc-tr{{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);}}
+.fc-bl{{position:absolute;bottom:-4px;left:-4px;width:16px;height:16px;border-bottom:2px solid var(--gold);border-left:2px solid var(--gold);}}
+.qr-frame canvas{{width:136px;height:136px;display:block;}}
+.lang-flag{{width:28px;height:2px;background:var(--gold);margin:9px auto 5px;opacity:0.7;}}
+.qr-label{{font-family:'Cinzel',serif;font-size:13px;font-weight:500;color:var(--charcoal);letter-spacing:3.5px;text-transform:uppercase;}}
+.qr-label.zh{{font-family:'Noto Serif SC','Cinzel',serif;letter-spacing:8px;font-size:14px;}}
+.qr-scan{{margin-top:4px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:10.5px;color:var(--charcoal);opacity:0.5;}}
+
+/* MENU OVERLAYS */
+.menu-overlay{{display:none;position:fixed;inset:0;background:rgba(10,8,6,0.93);z-index:100;overflow-y:auto;padding:40px 20px;}}
+.menu-overlay:target{{display:flex;justify-content:center;}}
+.menu-card{{background:#fff;width:100%;max-width:680px;position:relative;padding:56px 52px 60px;box-shadow:0 30px 80px rgba(0,0,0,0.5);border:1px solid var(--gold-pale);height:fit-content;}}
+.menu-close{{position:sticky;top:0;float:right;margin-bottom:-30px;z-index:10;background:var(--charcoal);color:#fff;font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;padding:8px 16px;border:1px solid var(--gold);display:inline-block;}}
+.menu-close:hover{{background:var(--red-deep);}}
+.menu-header{{text-align:center;border-bottom:0.5px solid var(--gold-pale);padding-bottom:28px;margin-bottom:32px;}}
+.menu-header .rest-name{{font-family:'Cinzel Decorative',serif;font-size:22px;font-weight:700;letter-spacing:4px;}}
+.menu-header .rest-name .r{{color:var(--red-deep);}}.menu-header .rest-name .b{{color:var(--charcoal);}}
+.menu-header .rest-sub{{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--charcoal);margin-top:6px;opacity:0.65;}}
+.sec-title{{font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--charcoal);text-align:center;margin:28px 0 6px;padding-bottom:8px;border-bottom:0.5px solid var(--gold-pale);}}
+.sec-title.mc{{font-size:13px;letter-spacing:5px;border-bottom:1px solid var(--gold);margin-top:0;color:var(--red-deep);}}
+.menu-item{{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:0.3px dotted rgba(184,146,42,0.25);gap:12px;}}
+.menu-item:last-child{{border-bottom:none;}}
+.item-name{{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--charcoal);line-height:1.4;}}
+.item-price{{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);white-space:nowrap;flex-shrink:0;letter-spacing:1px;}}
+.zh-text{{font-family:'Noto Serif SC',serif;}}
+</style>
+</head>
+<body>
+
+<div class="page-meta">ROSSO FUOCO · TABLECLOTH DESIGN · PRINT-READY · 1200 × 860 px</div>
+
+<div class="tablecloth" id="top">
+  <div class="b-outer"></div><div class="b-mid"></div><div class="b-inner"></div>
+  <div class="csq tl"></div><div class="csq tr"></div><div class="csq bl"></div><div class="csq br"></div>
+
+  <svg class="orn orn-top" viewBox="0 0 340 24" fill="none">
+    <g opacity="0.6" stroke="#B8922A" stroke-width="0.8">
+      <line x1="0" y1="12" x2="128" y2="12"/>
+      <polygon points="136,12 141,7 146,12 141,17" fill="#B8922A" stroke="none" opacity="0.8"/>
+      <circle cx="155" cy="12" r="6" stroke="#B8922A" fill="none"/>
+      <circle cx="155" cy="12" r="2.5" fill="#B8922A" stroke="none"/>
+      <polygon points="164,12 169,7 174,12 169,17" fill="#B8922A" stroke="none" opacity="0.8"/>
+      <line x1="182" y1="12" x2="340" y2="12"/>
+      <line x1="70" y1="12" x2="70" y2="6"/><line x1="70" y1="6" x2="65" y2="3"/><line x1="70" y1="6" x2="75" y2="3"/>
+      <line x1="270" y1="12" x2="270" y2="6"/><line x1="270" y1="6" x2="265" y2="3"/><line x1="270" y1="6" x2="275" y2="3"/>
+    </g>
+  </svg>
+  <svg class="orn orn-bot" viewBox="0 0 340 24" fill="none">
+    <g opacity="0.6" stroke="#B8922A" stroke-width="0.8">
+      <line x1="0" y1="12" x2="128" y2="12"/>
+      <polygon points="136,12 141,7 146,12 141,17" fill="#B8922A" stroke="none" opacity="0.8"/>
+      <circle cx="155" cy="12" r="6" stroke="#B8922A" fill="none"/>
+      <circle cx="155" cy="12" r="2.5" fill="#B8922A" stroke="none"/>
+      <polygon points="164,12 169,7 174,12 169,17" fill="#B8922A" stroke="none" opacity="0.8"/>
+      <line x1="182" y1="12" x2="340" y2="12"/>
+      <line x1="70" y1="12" x2="70" y2="6"/><line x1="70" y1="6" x2="65" y2="3"/><line x1="70" y1="6" x2="75" y2="3"/>
+      <line x1="270" y1="12" x2="270" y2="6"/><line x1="270" y1="6" x2="265" y2="3"/><line x1="270" y1="6" x2="275" y2="3"/>
+    </g>
+  </svg>
+  <svg class="orn orn-left" viewBox="0 0 200 24" fill="none">
+    <g opacity="0.4" stroke="#B8922A" stroke-width="0.8">
+      <line x1="0" y1="12" x2="84" y2="12"/>
+      <circle cx="92" cy="12" r="4.5" stroke="#B8922A" fill="none"/>
+      <circle cx="92" cy="12" r="1.8" fill="#B8922A" stroke="none"/>
+      <line x1="100" y1="12" x2="200" y2="12"/>
+    </g>
+  </svg>
+  <svg class="orn orn-right" viewBox="0 0 200 24" fill="none">
+    <g opacity="0.4" stroke="#B8922A" stroke-width="0.8">
+      <line x1="0" y1="12" x2="84" y2="12"/>
+      <circle cx="92" cy="12" r="4.5" stroke="#B8922A" fill="none"/>
+      <circle cx="92" cy="12" r="1.8" fill="#B8922A" stroke="none"/>
+      <line x1="100" y1="12" x2="200" y2="12"/>
+    </g>
+  </svg>
+
+  <svg class="cm tl" width="80" height="80" viewBox="0 0 80 80"><g stroke="#7A5C14" stroke-width="1" fill="none"><path d="M6,74 Q22,46 40,24 Q52,10 64,4"/><path d="M40,24 Q32,33 22,40"/><path d="M40,24 Q48,33 58,40"/><path d="M22,44 Q17,38 14,30"/><path d="M22,44 Q28,38 30,30"/><path d="M56,36 Q50,30 48,20"/><path d="M56,36 Q62,29 60,19"/><circle cx="64" cy="4" r="3" fill="#7A5C14"/><circle cx="14" cy="30" r="2" fill="#7A5C14"/><circle cx="48" cy="20" r="2" fill="#7A5C14"/></g></svg>
+  <svg class="cm tr" width="80" height="80" viewBox="0 0 80 80"><g stroke="#7A5C14" stroke-width="1" fill="none"><path d="M6,74 Q22,46 40,24 Q52,10 64,4"/><path d="M40,24 Q32,33 22,40"/><path d="M40,24 Q48,33 58,40"/><path d="M22,44 Q17,38 14,30"/><path d="M22,44 Q28,38 30,30"/><path d="M56,36 Q50,30 48,20"/><path d="M56,36 Q62,29 60,19"/><circle cx="64" cy="4" r="3" fill="#7A5C14"/><circle cx="14" cy="30" r="2" fill="#7A5C14"/><circle cx="48" cy="20" r="2" fill="#7A5C14"/></g></svg>
+  <svg class="cm bl" width="80" height="80" viewBox="0 0 80 80"><g stroke="#7A5C14" stroke-width="1" fill="none"><path d="M6,74 Q22,46 40,24 Q52,10 64,4"/><path d="M40,24 Q32,33 22,40"/><path d="M40,24 Q48,33 58,40"/><path d="M22,44 Q17,38 14,30"/><path d="M22,44 Q28,38 30,30"/><path d="M56,36 Q50,30 48,20"/><path d="M56,36 Q62,29 60,19"/><circle cx="64" cy="4" r="3" fill="#7A5C14"/><circle cx="14" cy="30" r="2" fill="#7A5C14"/><circle cx="48" cy="20" r="2" fill="#7A5C14"/></g></svg>
+  <svg class="cm br" width="80" height="80" viewBox="0 0 80 80"><g stroke="#7A5C14" stroke-width="1" fill="none"><path d="M6,74 Q22,46 40,24 Q52,10 64,4"/><path d="M40,24 Q32,33 22,40"/><path d="M40,24 Q48,33 58,40"/><path d="M22,44 Q17,38 14,30"/><path d="M22,44 Q28,38 30,30"/><path d="M56,36 Q50,30 48,20"/><path d="M56,36 Q62,29 60,19"/><circle cx="64" cy="4" r="3" fill="#7A5C14"/><circle cx="14" cy="30" r="2" fill="#7A5C14"/><circle cx="48" cy="20" r="2" fill="#7A5C14"/></g></svg>
+
+  <div class="center-logo">
+    <div class="logo-emblem">
+      <img class="emblem-img" src="{logo_uri}" alt="Rosso Fuoco"/>
+    </div>
+    <div class="logo-name"><span class="red">ROSSO</span>&thinsp;<span class="blk">FUOCO</span></div>
+    <div class="logo-rule-wrap"><div class="logo-rule"></div><div class="logo-diamond"></div><div class="logo-rule"></div></div>
+    <div class="logo-sub">Ristorante Italiano &amp; Cinese</div>
+    <div class="logo-info">
+      <div class="logo-address">
+        <svg width="9" height="11" viewBox="0 0 9 11" fill="none" style="vertical-align:middle;margin-right:4px;"><path d="M4.5 0C2.57 0 1 1.57 1 3.5C1 6.13 4.5 11 4.5 11C4.5 11 8 6.13 8 3.5C8 1.57 6.43 0 4.5 0ZM4.5 4.75C3.81 4.75 3.25 4.19 3.25 3.5C3.25 2.81 3.81 2.25 4.5 2.25C5.19 2.25 5.75 2.81 5.75 3.5C5.75 4.19 5.19 4.75 4.5 4.75Z" fill="#B8922A"/></svg>
+        Via Primo Settembre 27/A &nbsp;&middot;&nbsp; Peretola Osmannoro (FI)
+      </div>
+      <div class="logo-phones">
+        <svg width="9" height="12" viewBox="0 0 10 14" fill="none" style="vertical-align:middle;margin-right:4px;"><rect x="1" y="0.5" width="8" height="13" rx="1.5" stroke="#B8922A" stroke-width="1" fill="none"/><circle cx="5" cy="11.5" r="0.8" fill="#B8922A"/><line x1="3" y1="2.5" x2="7" y2="2.5" stroke="#B8922A" stroke-width="0.8"/></svg>
+        +39 379 249 6490 &nbsp;&middot;&nbsp; +39 055 936 1547
+      </div>
+    </div>
+  </div>
+
+  <!-- QR: Italiano top-left → opens #it -->
+  <div class="qr-zone TL">
+    <div class="qr-frame"><span class="fc-tr"></span><span class="fc-bl"></span>
+      <canvas id="qr-it"></canvas></div>
+    <div class="lang-flag"></div>
+    <div class="qr-label">Italiano</div>
+    <div class="qr-scan">Scan to view the menu</div>
+  </div>
+
+  <!-- QR: English top-right → opens #en -->
+  <div class="qr-zone TR">
+    <div class="qr-frame"><span class="fc-tr"></span><span class="fc-bl"></span>
+      <canvas id="qr-en"></canvas></div>
+    <div class="lang-flag"></div>
+    <div class="qr-label">English</div>
+    <div class="qr-scan">Scan to view the menu</div>
+  </div>
+
+  <!-- QR: Français bottom-left → opens #fr -->
+  <div class="qr-zone BL">
+    <div class="qr-frame"><span class="fc-tr"></span><span class="fc-bl"></span>
+      <canvas id="qr-fr"></canvas></div>
+    <div class="lang-flag"></div>
+    <div class="qr-label">Fran&ccedil;ais</div>
+    <div class="qr-scan">Scan to view the menu</div>
+  </div>
+
+  <!-- QR: 中文 bottom-right → opens #zh -->
+  <div class="qr-zone BR">
+    <div class="qr-frame"><span class="fc-tr"></span><span class="fc-bl"></span>
+      <canvas id="qr-zh"></canvas></div>
+    <div class="lang-flag"></div>
+    <div class="qr-label zh">中文</div>
+    <div class="qr-scan">Scan to view the menu</div>
+  </div>
+
+</div><!-- /tablecloth -->
+
+<!-- ══ ITALIANO MENU ══ -->
+<div class="menu-overlay" id="it">
+  <div class="menu-card">
+    <a href="#top" class="menu-close">✕ &nbsp;Chiudi</a>
+    <div class="menu-header">
+      <div class="rest-name"><span class="r">ROSSO</span> <span class="b">FUOCO</span></div>
+      <div class="rest-sub">Ristorante Italiano &amp; Cinese</div>
+    </div>
+    <div class="sec-title mc">Cucina Italiana</div>
+    <div class="sec-title">Primi Piatti</div>
+    <div class="menu-item"><span class="item-name">Linguine all'Astice (per due persone)</span><span class="item-price">€50</span></div>
+    <div class="menu-item"><span class="item-name">Spaghetti ai Frutti di Mare</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Spaghetti agli Scampi</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name">Spaghetti alle Vongole</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Penne al Salmone</span><span class="item-price">€9</span></div>
+    <div class="menu-item"><span class="item-name">Tagliatelle ai Funghi Porcini e Speck</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">Risotto ai Frutti di Mare</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Risotto ai Funghi Porcini</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">Risotto al Nero di Seppia</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">Pasta al Ragù Bolognese</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Gnocchi Zucchine e Gamberi</span><span class="item-price">€9</span></div>
+    <div class="menu-item"><span class="item-name">Tagliolini Zucchine e Gamberi</span><span class="item-price">€9</span></div>
+    <div class="sec-title">Secondi Piatti</div>
+    <div class="menu-item"><span class="item-name">Grigliata Mista di Pesce</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name">Fritto Misto di Pesce</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name">Scampi e Gamberi alla Griglia</span><span class="item-price">€18</span></div>
+    <div class="menu-item"><span class="item-name">Orata / Branzino alla Griglia</span><span class="item-price">€20</span></div>
+    <div class="menu-item"><span class="item-name">Branzino in Crosta di Sale</span><span class="item-price">€20</span></div>
+    <div class="menu-item"><span class="item-name">Branzino al Forno</span><span class="item-price">€25</span></div>
+    <div class="menu-item"><span class="item-name">Rombo al Forno</span><span class="item-price">€35</span></div>
+    <div class="menu-item"><span class="item-name">Bistecca alla Fiorentina</span><span class="item-price">€35</span></div>
+    <div class="menu-item"><span class="item-name">Costata di Manzo alla Griglia</span><span class="item-price">€35</span></div>
+    <div class="menu-item"><span class="item-name">Scaloppina di Pollo ai Funghi Porcini</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Grigliata Mista di Carne</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Tagliata di Manzo con Rucola e Parmigiano</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name">Tagliata di Manzo ai Funghi Porcini</span><span class="item-price">€12</span></div>
+    <div class="sec-title">Contorni</div>
+    <div class="menu-item"><span class="item-name">Verdure alla Griglia</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Spinaci al Burro</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Patatine Fritte</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Insalata Mista</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Patate al Forno</span><span class="item-price">€6</span></div>
+    <div class="sec-title mc" style="margin-top:28px;">Pizza</div>
+    <div class="menu-item"><span class="item-name">Margherita</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Pizza Salsiccia</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Pizza Salsiccia e Cipolla</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Pizza Friarielli e Salsiccia</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Pizza Salame Piccante</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Pizza Campagnola</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Pizza Fiorentina</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Pizza ai Funghi</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Pizza ai Porcini</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Pizza Prosciutto e Funghi</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Pizza ai Frutti di Mare</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">Pizza al Salmone</span><span class="item-price">€9</span></div>
+    <div class="menu-item"><span class="item-name">Capricciosa</span><span class="item-price">€9</span></div>
+    <div class="sec-title mc" style="margin-top:28px;">Menu Cinese</div>
+    <div class="menu-item"><span class="item-name">Involtini Primavera</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name">Chips di Gamberi</span><span class="item-price">€4</span></div>
+    <div class="menu-item"><span class="item-name">Insalata di Alghe</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Zuppa Pollo e Mais</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Zuppa Agrodolce</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Ravioli al Vapore</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Ravioli alla Piastra</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Ravioli ai Gamberi</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Shaomai</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Noodles di Riso alle Verdure</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Noodles di Riso ai Gamberi</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Noodles di Riso al Manzo</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Noodles di Riso ai Frutti di Mare</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Riso Fritto Cantonese</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Riso Fritto ai Gamberi</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Riso Fritto ai Frutti di Mare</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Riso Fritto Misto di Carne</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Riso Bianco</span><span class="item-price">€2</span></div>
+    <div class="sec-title">Bevande</div>
+    <div class="menu-item"><span class="item-name">Acqua Naturale</span><span class="item-price">€1.50 / €2.50</span></div>
+    <div class="menu-item"><span class="item-name">Acqua Frizzante</span><span class="item-price">€1.50 / €2.50</span></div>
+    <div class="menu-item"><span class="item-name">Coca-Cola</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name">Fanta</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name">Red Bull</span><span class="item-price">€2.50</span></div>
+    <div class="menu-item"><span class="item-name">Birra</span><span class="item-price">€2.50 – €4</span></div>
+  </div>
+</div>
+
+<!-- ══ ENGLISH MENU ══ -->
+<div class="menu-overlay" id="en">
+  <div class="menu-card">
+    <a href="#top" class="menu-close">✕ &nbsp;Close</a>
+    <div class="menu-header">
+      <div class="rest-name"><span class="r">ROSSO</span> <span class="b">FUOCO</span></div>
+      <div class="rest-sub">Italian Restaurant &amp; Chinese Cuisine</div>
+    </div>
+    <div class="sec-title mc">Italian Cuisine</div>
+    <div class="sec-title">First Courses</div>
+    <div class="menu-item"><span class="item-name">Lobster Linguine (for two people)</span><span class="item-price">€50</span></div>
+    <div class="menu-item"><span class="item-name">Seafood Spaghetti</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Scampi Spaghetti</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name">Clam Spaghetti</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Salmon Penne</span><span class="item-price">€9</span></div>
+    <div class="menu-item"><span class="item-name">Tagliatelle with Porcini Mushrooms &amp; Speck</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">Seafood Risotto</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Porcini Mushroom Risotto</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">Black Cuttlefish Risotto</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">Bolognese Pasta</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Gnocchi with Zucchini &amp; Shrimp</span><span class="item-price">€9</span></div>
+    <div class="menu-item"><span class="item-name">Tagliolini with Zucchini &amp; Shrimp</span><span class="item-price">€9</span></div>
+    <div class="sec-title">Main Courses</div>
+    <div class="menu-item"><span class="item-name">Mixed Grilled Fish</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name">Mixed Fried Seafood</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name">Grilled Scampi &amp; Shrimp</span><span class="item-price">€18</span></div>
+    <div class="menu-item"><span class="item-name">Grilled Sea Bream / Sea Bass</span><span class="item-price">€20</span></div>
+    <div class="menu-item"><span class="item-name">Sea Bass in Salt Crust</span><span class="item-price">€20</span></div>
+    <div class="menu-item"><span class="item-name">Baked Sea Bass</span><span class="item-price">€25</span></div>
+    <div class="menu-item"><span class="item-name">Baked Turbot</span><span class="item-price">€35</span></div>
+    <div class="menu-item"><span class="item-name">Florentine Steak</span><span class="item-price">€35</span></div>
+    <div class="menu-item"><span class="item-name">Grilled Beef Rib Steak</span><span class="item-price">€35</span></div>
+    <div class="menu-item"><span class="item-name">Chicken Escalope with Porcini Mushrooms</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Mixed Grilled Meat</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Sliced Beef with Rocket &amp; Parmesan</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name">Sliced Beef with Porcini Mushrooms</span><span class="item-price">€12</span></div>
+    <div class="sec-title">Sides</div>
+    <div class="menu-item"><span class="item-name">Grilled Vegetables</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Spinach with Butter</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">French Fries</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Mixed Salad</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Roasted Potatoes</span><span class="item-price">€6</span></div>
+    <div class="sec-title mc" style="margin-top:28px;">Pizza Menu</div>
+    <div class="menu-item"><span class="item-name">Margherita</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Sausage Pizza</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Sausage &amp; Onion Pizza</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Friarielli &amp; Sausage Pizza</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Spicy Salami Pizza</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Campagnola Pizza</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Fiorentina Pizza</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Mushroom Pizza</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Porcini Pizza</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Ham &amp; Mushroom Pizza</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Seafood Pizza</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">Salmon Pizza</span><span class="item-price">€9</span></div>
+    <div class="menu-item"><span class="item-name">Capricciosa Pizza</span><span class="item-price">€9</span></div>
+    <div class="sec-title mc" style="margin-top:28px;">Chinese Menu</div>
+    <div class="menu-item"><span class="item-name">Spring Rolls</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name">Shrimp Chips</span><span class="item-price">€4</span></div>
+    <div class="menu-item"><span class="item-name">Seaweed Salad</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Chicken &amp; Corn Soup</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Hot &amp; Sour Soup</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Steamed Dumplings</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Grilled Dumplings</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Shrimp Dumplings</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Shaomai</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Vegetable Rice Noodles</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Shrimp Rice Noodles</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Beef Rice Noodles</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Seafood Rice Noodles</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Cantonese Fried Rice</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Shrimp Fried Rice</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Seafood Fried Rice</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Mixed Meat Fried Rice</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">White Rice</span><span class="item-price">€2</span></div>
+    <div class="sec-title">Drinks</div>
+    <div class="menu-item"><span class="item-name">Still Water</span><span class="item-price">€1.50 / €2.50</span></div>
+    <div class="menu-item"><span class="item-name">Sparkling Water</span><span class="item-price">€1.50 / €2.50</span></div>
+    <div class="menu-item"><span class="item-name">Coca-Cola</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name">Fanta</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name">Red Bull</span><span class="item-price">€2.50</span></div>
+    <div class="menu-item"><span class="item-name">Beer selection</span><span class="item-price">€2.50 – €4</span></div>
+  </div>
+</div>
+
+<!-- ══ FRANÇAIS MENU ══ -->
+<div class="menu-overlay" id="fr">
+  <div class="menu-card">
+    <a href="#top" class="menu-close">✕ &nbsp;Fermer</a>
+    <div class="menu-header">
+      <div class="rest-name"><span class="r">ROSSO</span> <span class="b">FUOCO</span></div>
+      <div class="rest-sub">Restaurant Italien &amp; Chinois</div>
+    </div>
+    <div class="sec-title mc">Cuisine Italienne</div>
+    <div class="sec-title">Premiers Plats</div>
+    <div class="menu-item"><span class="item-name">Linguine au homard (pour deux personnes)</span><span class="item-price">€50</span></div>
+    <div class="menu-item"><span class="item-name">Spaghetti aux fruits de mer</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Spaghetti aux langoustines</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name">Spaghetti aux palourdes</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Penne au saumon</span><span class="item-price">€9</span></div>
+    <div class="menu-item"><span class="item-name">Tagliatelles aux c&egrave;pes et speck</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">Risotto aux fruits de mer</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name">Risotto aux c&egrave;pes</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">Risotto &agrave; l'encre de seiche</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">P&acirc;tes bolognaise</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Gnocchis courgettes &amp; crevettes</span><span class="item-price">€9</span></div>
+    <div class="sec-title">Plats Principaux</div>
+    <div class="menu-item"><span class="item-name">Grillade mixte de poisson</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name">Friture mixte de poisson</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name">Langoustines et crevettes grill&eacute;es</span><span class="item-price">€18</span></div>
+    <div class="menu-item"><span class="item-name">Daurade / Bar grill&eacute;</span><span class="item-price">€20</span></div>
+    <div class="menu-item"><span class="item-name">Bar en cro&ucirc;te de sel</span><span class="item-price">€20</span></div>
+    <div class="menu-item"><span class="item-name">Bar au four</span><span class="item-price">€25</span></div>
+    <div class="menu-item"><span class="item-name">Turbot au four</span><span class="item-price">€35</span></div>
+    <div class="menu-item"><span class="item-name">Steak florentin</span><span class="item-price">€35</span></div>
+    <div class="menu-item"><span class="item-name">C&ocirc;te de b&oelig;uf grill&eacute;e</span><span class="item-price">€35</span></div>
+    <div class="sec-title">Accompagnements</div>
+    <div class="menu-item"><span class="item-name">L&eacute;gumes grill&eacute;s</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">&Eacute;pinards au beurre</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Frites</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Salade mixte</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Pommes de terre au four</span><span class="item-price">€6</span></div>
+    <div class="sec-title mc" style="margin-top:28px;">Pizzas</div>
+    <div class="menu-item"><span class="item-name">Margherita</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Pizza saucisse</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Pizza saucisse et oignons</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Pizza salami piquant</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Pizza aux champignons</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Pizza jambon et champignons</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name">Pizza fruits de mer</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name">Pizza saumon</span><span class="item-price">€9</span></div>
+    <div class="menu-item"><span class="item-name">Capricciosa</span><span class="item-price">€9</span></div>
+    <div class="sec-title mc" style="margin-top:28px;">Menu Chinois</div>
+    <div class="menu-item"><span class="item-name">Rouleaux de printemps</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name">Chips de crevette</span><span class="item-price">€4</span></div>
+    <div class="menu-item"><span class="item-name">Salade d'algues</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Soupe poulet-ma&iuml;s</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Soupe aigre-piquante</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Raviolis vapeur</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Raviolis grill&eacute;s</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Raviolis aux crevettes</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Shaomai</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Nouilles de riz aux l&eacute;gumes</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name">Riz cantonais</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name">Riz aux fruits de mer</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name">Riz blanc</span><span class="item-price">€2</span></div>
+    <div class="sec-title">Boissons</div>
+    <div class="menu-item"><span class="item-name">Eau plate</span><span class="item-price">€1.50 / €2.50</span></div>
+    <div class="menu-item"><span class="item-name">Eau gazeuse</span><span class="item-price">€1.50 / €2.50</span></div>
+    <div class="menu-item"><span class="item-name">Coca-Cola</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name">Fanta</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name">Red Bull</span><span class="item-price">€2.50</span></div>
+    <div class="menu-item"><span class="item-name">Bi&egrave;re</span><span class="item-price">€2.50 – €4</span></div>
+  </div>
+</div>
+
+<!-- ══ CHINESE MENU ══ -->
+<div class="menu-overlay" id="zh">
+  <div class="menu-card">
+    <a href="#top" class="menu-close">✕ &nbsp;关闭</a>
+    <div class="menu-header">
+      <div class="rest-name"><span class="r">ROSSO</span> <span class="b">FUOCO</span></div>
+      <div class="rest-sub zh-text">意大利与中餐厅</div>
+    </div>
+    <div class="sec-title mc zh-text">意大利菜</div>
+    <div class="sec-title zh-text">前菜与意面</div>
+    <div class="menu-item"><span class="item-name zh-text">龙虾意面（两人份）</span><span class="item-price">€50</span></div>
+    <div class="menu-item"><span class="item-name zh-text">海鲜意大利面</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name zh-text">明虾意大利面</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name zh-text">蛤蜊意大利面</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name zh-text">三文鱼通心粉</span><span class="item-price">€9</span></div>
+    <div class="menu-item"><span class="item-name zh-text">牛肝菌培根宽面</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name zh-text">海鲜烩饭</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name zh-text">牛肝菌烩饭</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name zh-text">墨汁烩饭</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name zh-text">博洛尼亚肉酱面</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name zh-text">西葫芦虾仁土豆疙瘩</span><span class="item-price">€9</span></div>
+    <div class="sec-title zh-text">主菜</div>
+    <div class="menu-item"><span class="item-name zh-text">混合烤鱼拼盘</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name zh-text">炸海鲜拼盘</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name zh-text">烤明虾和大虾</span><span class="item-price">€18</span></div>
+    <div class="menu-item"><span class="item-name zh-text">烤鲷鱼 / 海鲈鱼</span><span class="item-price">€20</span></div>
+    <div class="menu-item"><span class="item-name zh-text">盐焗海鲈鱼</span><span class="item-price">€20</span></div>
+    <div class="menu-item"><span class="item-name zh-text">烤箱焗海鲈鱼</span><span class="item-price">€25</span></div>
+    <div class="menu-item"><span class="item-name zh-text">烤箱焗多宝鱼</span><span class="item-price">€35</span></div>
+    <div class="menu-item"><span class="item-name zh-text">佛罗伦萨牛排</span><span class="item-price">€35</span></div>
+    <div class="menu-item"><span class="item-name zh-text">烤牛肋排</span><span class="item-price">€35</span></div>
+    <div class="menu-item"><span class="item-name zh-text">牛肝菌鸡肉片</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name zh-text">混合烤肉拼盘</span><span class="item-price">€12</span></div>
+    <div class="menu-item"><span class="item-name zh-text">牛肉片配芝麻菜与帕尔马干酪</span><span class="item-price">€15</span></div>
+    <div class="menu-item"><span class="item-name zh-text">牛肝菌牛肉片</span><span class="item-price">€12</span></div>
+    <div class="sec-title zh-text">配菜</div>
+    <div class="menu-item"><span class="item-name zh-text">烤蔬菜</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name zh-text">黄油菠菜</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name zh-text">薯条</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name zh-text">混合沙拉</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name zh-text">烤土豆</span><span class="item-price">€6</span></div>
+    <div class="sec-title mc zh-text" style="margin-top:28px;">披萨</div>
+    <div class="menu-item"><span class="item-name zh-text">玛格丽特披萨</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name zh-text">香肠披萨</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name zh-text">香肠洋葱披萨</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name zh-text">辣香肠披萨</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name zh-text">蘑菇披萨</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name zh-text">火腿蘑菇披萨</span><span class="item-price">€8</span></div>
+    <div class="menu-item"><span class="item-name zh-text">海鲜披萨</span><span class="item-price">€10</span></div>
+    <div class="menu-item"><span class="item-name zh-text">三文鱼披萨</span><span class="item-price">€9</span></div>
+    <div class="menu-item"><span class="item-name zh-text">卡布里乔萨披萨</span><span class="item-price">€9</span></div>
+    <div class="sec-title mc zh-text" style="margin-top:28px;">中餐菜单</div>
+    <div class="menu-item"><span class="item-name zh-text">春卷</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name zh-text">虾片</span><span class="item-price">€4</span></div>
+    <div class="menu-item"><span class="item-name zh-text">海藻沙拉</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name zh-text">鸡肉玉米汤</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name zh-text">酸辣汤</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name zh-text">蒸饺</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name zh-text">煎饺</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name zh-text">虾饺</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name zh-text">烧卖</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name zh-text">蔬菜炒米粉</span><span class="item-price">€5</span></div>
+    <div class="menu-item"><span class="item-name zh-text">广式炒饭</span><span class="item-price">€6</span></div>
+    <div class="menu-item"><span class="item-name zh-text">海鲜炒饭</span><span class="item-price">€7</span></div>
+    <div class="menu-item"><span class="item-name zh-text">白米饭</span><span class="item-price">€2</span></div>
+    <div class="sec-title zh-text">饮料</div>
+    <div class="menu-item"><span class="item-name zh-text">矿泉水（无气）</span><span class="item-price">€1.50 / €2.50</span></div>
+    <div class="menu-item"><span class="item-name zh-text">矿泉水（有气）</span><span class="item-price">€1.50 / €2.50</span></div>
+    <div class="menu-item"><span class="item-name zh-text">可口可乐</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name zh-text">芬达</span><span class="item-price">€2</span></div>
+    <div class="menu-item"><span class="item-name zh-text">红牛</span><span class="item-price">€2.50</span></div>
+    <div class="menu-item"><span class="item-name zh-text">啤酒</span><span class="item-price">€2.50 – €4</span></div>
+  </div>
+</div>
+
+<!-- QR generation: each canvas gets its own unique URL pointing to its language anchor -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){{
+  // Build the base URL of this page (works both locally and when hosted)
+  var base = window.location.href.split('#')[0];
+
+  var qrs = [
+    {{ id:'qr-it', url: base + '#it' }},
+    {{ id:'qr-en', url: base + '#en' }},
+    {{ id:'qr-fr', url: base + '#fr' }},
+    {{ id:'qr-zh', url: base + '#zh' }},
+  ];
+
+  qrs.forEach(function(q){{
+    var canvas = document.getElementById(q.id);
+    if(!canvas) return;
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'position:absolute;left:-9999px;top:-9999px;';
+    document.body.appendChild(wrap);
+    var qrObj = new QRCode(wrap, {{
+      text: q.url,
+      width: 272,
+      height: 272,
+      colorDark: '#1A1A1A',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    }});
+    // Give the library a moment to render, then copy
+    setTimeout(function(){{
+      var inner = wrap.querySelector('canvas');
+      if(inner){{
+        canvas.width  = inner.width;
+        canvas.height = inner.height;
+        canvas.style.width  = '136px';
+        canvas.style.height = '136px';
+        canvas.style.imageRendering = 'pixelated';
+        canvas.getContext('2d').drawImage(inner, 0, 0);
+      }} else {{
+        // fallback: img tag (IE)
+        var img = wrap.querySelector('img');
+        if(img && img.src){{
+          var i2 = new Image();
+          i2.onload = function(){{
+            canvas.width = 272; canvas.height = 272;
+            canvas.style.width='136px'; canvas.style.height='136px';
+            canvas.getContext('2d').drawImage(i2,0,0,272,272);
+          }};
+          i2.src = img.src;
+        }}
+      }}
+      document.body.removeChild(wrap);
+    }}, 100);
+  }});
+}})();
+</script>
+
+</body>
+</html>"""
+
+with open('/mnt/user-data/outputs/rosso_fuoco_final.html','w',encoding='utf-8') as f:
+    f.write(html)
+print("Done, lines:", html.count('\\n'))
+PYEOF
+
+{
+  "returncode" : 0,
+  "stdout" : "Done, lines: 0\n",
+  "stderr" : ""
+}
